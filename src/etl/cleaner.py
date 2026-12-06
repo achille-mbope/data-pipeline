@@ -1,6 +1,5 @@
 """Bereinigung heterogener E-Commerce-Daten."""
 
-import re
 import pandas as pd
 
 from src.core.decorators import timing
