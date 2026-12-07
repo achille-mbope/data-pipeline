@@ -4,6 +4,7 @@ from pathlib import Path
 from src.core.config import PipelineConfig
 from src.etl.cleaner import DataCleaner
 from src.etl.extractor import DataExtractor
+from src.etl.validator import build_default_validator
 
 def main() -> None:
     cfg = PipelineConfig()
@@ -23,8 +24,12 @@ def main() -> None:
     clean = DataCleaner().clean(raw)
     print(f"Clean: {len(clean)} Zeilen")
     print(f"Returns: {int(clean['IsReturn'].sum())}")
-    print()
-    print(clean.head(3).to_string())
+
+    report = build_default_validator().validate(clean)
+    print(f"Valid:  {report.is_valid()} (Failures: {report.total_failures()})")
+    for r in report.results:
+        mark = "✅" if r.passed else "❌"
+        print(f"  {mark} {r.rule}: {r.message}")
 
 if __name__ == "__main__":
     main()

@@ -124,7 +124,7 @@ def generate(rows: int, seed: int = None) -> pd.DataFrame:
             "Category": cat,
             "Subcategory": subcat,
             "Quantity": qty,
-            "unitPrice": _maybe_dirty_price(price),
+            "UnitPrice": _maybe_dirty_price(price),
             "Discount": discount,
             "Revenue": revenue
         })
