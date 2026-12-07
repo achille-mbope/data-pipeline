@@ -87,6 +87,16 @@ class TestNoNegativeRevenueRule(unittest.TestCase):
         result = NoNegativeRevenueRule().validate(df)
         self.assertTrue(result.passed)
 
+    def test_nan_return_is_treated_as_not_return(self):
+        """Zeile mit negativem Umsatz und NaN-IsReturn muss als Fehler zählen."""
+        import math
+        df = _sample_df(
+            Revenue=[10.0, -5.0, 30.0],
+            IsReturn=[False, math.nan, False]
+        )
+        result = NoNegativeRevenueRule().validate(df)
+        self.assertEqual(result.failed_rows, 1)
+
 class TestNoFutureOrdersRule(unittest.TestCase):
 
     def test_passes_with_past_dates(self):

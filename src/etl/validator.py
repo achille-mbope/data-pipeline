@@ -117,7 +117,7 @@ class NoNegativeRevenueRule(ValidationRule):
 
         mask = data[self.revenue_col] < 0
         if self.return_col in data.columns:
-            mask &= ~data[self.return_col].astype(bool)
+            mask &= ~data[self.return_col].fillna(False).astype(bool)
 
         failed =  int(mask.sum())
         if failed:
